@@ -49,14 +49,20 @@ body {
 }
 .brand h1 { font-size: 28px; letter-spacing: 4px; color: var(--accent); }
 .brand p { color: var(--muted); font-size: 14px; }
-.sync { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
-.status { font-size: 13px; padding: 6px 12px; border-radius: 999px; background: var(--surface2); }
+.sync { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.status { font-size: 13px; padding: 6px 12px; border-radius: 999px; background: var(--surface2); white-space: nowrap; }
+.sync .btn { white-space: nowrap; }
 .status::before { content: "●"; margin-right: 6px; }
 .status.ok { color: var(--ok); }
 .status.load { color: var(--accent2); }
 .status.err { color: var(--danger); }
 .btn:disabled { opacity: .6; cursor: wait; }
-@media (max-width: 640px) { .brand { flex-wrap: wrap; } .sync { margin-left: 0; justify-content: flex-start; } }
+@media (max-width: 640px) {
+  .header { padding: 16px 16px 0; }
+  .brand { flex-wrap: wrap; }
+  .sync { margin-left: 0; justify-content: flex-start; gap: 6px; }
+  .status { font-size: 12px; padding: 5px 10px; }
+}
 .tabs { display: flex; gap: 4px; margin-top: 20px; flex-wrap: wrap; }
 .tab {
   background: transparent; color: var(--muted); border: none;

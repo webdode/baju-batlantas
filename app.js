@@ -583,7 +583,7 @@ $("btnExportRekap").addEventListener("click", () => {
 const THEME_KEY = "batlantas_theme";
 function applyTheme(t) {
   document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
-  $("btnTheme").textContent = t === "dark" ? "☀️ Terang" : "🌙 Dark";
+  $("btnTheme").textContent = t === "dark" ? "Mode: ☀️" : "Mode: 🌙";
 }
 $("btnTheme").addEventListener("click", () => {
   const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
