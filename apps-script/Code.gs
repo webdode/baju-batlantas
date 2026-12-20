@@ -39,7 +39,8 @@ const DEFAULT_MEMBERS = [
   "Mang okik",
   "Leyong",
   "Dewa suata",
-  "Wahyu wardana"
+  "Wahyu wardana",
+  "Sosial Media"
 ];
 const MEMBER_COUNT = DEFAULT_MEMBERS.length;
 
@@ -57,14 +58,16 @@ function setup() {
   const ss = SpreadsheetApp.getActive();
 
   let members = ss.getSheetByName(SH_MEMBERS) || ss.insertSheet(SH_MEMBERS);
-  const needMemberInit = members.getLastRow() < MEMBER_COUNT + 1 ||
-    (members.getLastRow() >= 2 && String(members.getRange(2, 2).getValue()).trim() === "Anggota 1");
-  if (needMemberInit) {
+  if (members.getLastRow() === 0 || String(members.getRange(2, 2).getValue()).trim() === "Anggota 1") {
     members.clear();
     const rows = [["No", "Nama Anggota"]].concat(DEFAULT_MEMBERS.map((n, i) => [i + 1, n]));
     members.getRange(1, 1, rows.length, 2).setValues(rows);
     members.setFrozenRows(1);
     members.getRange(1, 1, 1, 2).setFontWeight("bold").setBackground("#ff7a1a");
+  } else if (members.getLastRow() < MEMBER_COUNT + 1) {
+    for (let i = members.getLastRow() - 1; i < MEMBER_COUNT; i++) {
+      members.appendRow([i + 1, DEFAULT_MEMBERS[i] || ("Anggota " + (i + 1))]);
+    }
   }
 
   let prices = ss.getSheetByName(SH_PRICES) || ss.insertSheet(SH_PRICES);

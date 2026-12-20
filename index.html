@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Batlantas – PO T-Shirt #3 Anniversary</title>
   <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
   <header class="header">
@@ -18,6 +18,7 @@
       <div class="sync">
         <span id="syncStatus" class="status load">Memuat...</span>
         <button class="btn small" id="btnSync" title="Ambil data terbaru dari Google Sheets">🔄 Muat Ulang</button>
+        <button class="btn small" id="btnTheme" title="Ganti tema Terang / Gelap">🌙 Dark</button>
       </div>
     </div>
     <nav class="tabs">
@@ -34,7 +35,7 @@
       <div class="stat"><span>Total Kaos Terjual</span><strong id="statQty">0</strong></div>
       <div class="stat"><span>Total Pendapatan</span><strong id="statTotal">Rp 0</strong></div>
       <div class="stat"><span>Jumlah Transaksi</span><strong id="statTrx">0</strong></div>
-      <div class="stat"><span>Pendapatan Bersih</span><strong id="statNet" style="color:#46c97a">Rp 0</strong></div>
+      <div class="stat"><span>Pendapatan Bersih</span><strong id="statNet" style="color:var(--ok)">Rp 0</strong></div>
     </section>
 
     <!-- TAB INPUT -->
@@ -137,7 +138,7 @@
 
       <div class="card">
         <div class="card-head">
-          <h2>Rekap Penjualan per Anggota (20 Anggota)</h2>
+          <h2>Rekap Penjualan per Anggota (21 Anggota)</h2>
           <button class="btn" id="btnExportRekap">Export CSV</button>
         </div>
         <div class="table-wrap">
@@ -191,7 +192,7 @@
           <button class="btn primary" id="btnSaveCosts">Simpan Harga Sablon</button>
         </div>
         <div class="card">
-          <h2>Nama 20 Anggota</h2>
+          <h2>Nama 21 Anggota</h2>
           <p class="muted">Ganti nama anggota sesuai data club (butuh PIN admin).</p>
           <div id="memberSettings" class="member-grid"></div>
           <button class="btn primary" id="btnSaveMembers">Simpan Nama Anggota</button>
@@ -251,6 +252,6 @@
 
   <div id="toast" class="toast"></div>
   <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

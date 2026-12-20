@@ -24,7 +24,8 @@ const DEFAULT_MEMBERS = [
   "Mang okik",
   "Leyong",
   "Dewa suata",
-  "Wahyu wardana"
+  "Wahyu wardana",
+  "Sosial Media"
 ];
 const CACHE_KEY = "batlantas_cache_v3";
 const PIN_KEY = "batlantas_pin";
@@ -110,7 +111,7 @@ async function refresh() {
   try {
     const oldBackend = applyData(await apiGet());
     if (oldBackend) {
-      setStatus("err", "Apps Script perlu di-update (masih versi 19 anggota)");
+      setStatus("err", "Apps Script perlu di-update (versi lama)");
     } else {
       setStatus("ok", "Tersinkron " + new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }));
     }
@@ -335,7 +336,7 @@ function render() {
       <td class="num">${r.qty} pcs</td>
       <td class="num">${rp(r.gross)}</td>
       <td class="num">${rp(r.cost)} <small style="color:var(--muted)">(@ ${rp(r.unitCost)})</small></td>
-      <td class="num"><b style="color:#46c97a">${rp(r.net)}</b></td>
+      <td class="num"><b style="color:var(--ok)">${rp(r.net)}</b></td>
     </tr>`).join("")}</tbody>
     <tfoot><tr>
       <th>TOTAL PENDAPATAN BERSIH</th>
@@ -578,7 +579,20 @@ $("btnExportRekap").addEventListener("click", () => {
   ]);
 });
 
+// ====== Tema (default: terang) ======
+const THEME_KEY = "batlantas_theme";
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+  $("btnTheme").textContent = t === "dark" ? "☀️ Terang" : "🌙 Dark";
+}
+$("btnTheme").addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  localStorage.setItem(THEME_KEY, next);
+  applyTheme(next);
+});
+
 // ====== Init ======
+applyTheme(localStorage.getItem(THEME_KEY) || "light");
 $("fDate").value = today();
 fillSelects(); renderSettings(); updateFormTotal(); render();
 refresh();
