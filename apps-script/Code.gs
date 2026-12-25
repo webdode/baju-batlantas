@@ -16,7 +16,7 @@
 const ADMIN_PIN = "1234"; // <-- GANTI PIN INI!
 
 const CATEGORIES = ["Cowok", "Cewek", "Anak2"];
-const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
+const SIZES = ["XS", "S", "M", "L", "XL", "XXL", "XXXL"];
 const DEFAULT_PRICES = { Cowok: 130000, Cewek: 130000, Anak2: 110000 };
 const DEFAULT_COSTS = { Cowok: 80000, Cewek: 80000, Anak2: 80000 };
 const DEFAULT_MEMBERS = [

@@ -1,7 +1,7 @@
 // ====== Konfigurasi ======
 const CATEGORIES = ["Cowok", "Cewek", "Anak2"];
 const CATEGORY_LABEL = { Cowok: "Dewasa Cowok", Cewek: "Dewasa Cewek", Anak2: "Anak-anak" };
-const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
+const SIZES = ["XS", "S", "M", "L", "XL", "XXL", "XXXL"];
 const DEFAULT_PRICES = { Cowok: 130000, Cewek: 130000, Anak2: 110000 };
 const DEFAULT_COSTS = { Cowok: 80000, Cewek: 80000, Anak2: 80000 };
 const DEFAULT_MEMBERS = [
